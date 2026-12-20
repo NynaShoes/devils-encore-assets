@@ -891,3 +891,43 @@ td.row1:hover, td.row2:hover { background-color: var(--bg-card-hover) !important
     z-index: 8 !important;
   }
 }
+
+@media (min-width: 960px) {
+  /* Evita que .de-stage corte elementos en el eje vertical si hace falta */
+  .de-mock-profile .de-stage {
+    overflow: visible;
+  }
+
+  /* Mantiene el render grande con degradado, pero contenido en 640px */
+  .de-mock-profile .de-center-col {
+    height: 640px !important;
+    min-height: 640px !important;
+  }
+
+  .de-mock-profile #deCharacterCutout {
+    position: relative !important;
+    left: 2% !important;
+    top: -18px !important;
+    width: 118% !important;
+    max-width: 500px !important;
+    height: 660px !important;
+    margin: 0 auto -20px !important;
+    z-index: 3 !important;
+  }
+
+  /* Sube los hashtags para que queden pegados al borde inferior del círculo */
+  .de-mock-profile .de-hashtags {
+    position: absolute !important;
+    left: 52% !important;
+    bottom: 62px !important;
+    transform: translateX(-50%) !important;
+    z-index: 9 !important;
+  }
+
+  /* Mantiene MANÁ al ras del anillo dorado sin irse al fondo */
+  .de-mock-profile .de-mp-ring {
+    left: -127px !important;
+    bottom: 92px !important;
+    z-index: 8 !important;
+  }
+}
