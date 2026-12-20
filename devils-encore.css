@@ -2988,3 +2988,68 @@ td.row1:hover, td.row2:hover {
     height: 104px;
   }
 }
+/* =========================================================
+   REFINAMIENTO FINAL: RENDER GRANDE + FUSIÓN + MEDALLAS + CÍRCULO
+   ========================================================= */
+@media (min-width: 960px) {
+  /* 1. Render mucho más alto y fusionado abajo con degradado */
+  .de-mock-profile #deCharacterCutout {
+    height: 600px !important;
+    max-width: 400px !important;
+    width: 100% !important;
+    margin: -18px auto -28px !important;
+    align-self: end !important;
+    overflow: visible !important;
+  }
+
+  .de-mock-profile #deCharacterCutout img,
+  .de-mock-profile #deStaffRender {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: bottom center !important;
+    -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+    filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.75)) !important;
+  }
+
+  /* 2. Círculo mágico centrado detrás del personaje */
+  .de-mock-profile .de-rune-bg {
+    left: 59% !important;
+    top: 48% !important;
+    width: 560px !important;
+    height: 560px !important;
+    margin-left: -280px !important;
+    margin-top: -280px !important;
+    opacity: 0.45 !important;
+  }
+
+  /* 3. Medallas sin aplastarse (cuadradas / redondas 1:1) */
+  .de-mock-profile .de-right-col .de-medals-cluster {
+    width: 100% !important;
+    padding: 14px 12px !important;
+    border-radius: 22px !important;
+  }
+
+  .de-mock-profile .de-medals-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, 38px) !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    margin: 0 auto !important;
+  }
+
+  .de-mock-profile .de-medals-grid > span {
+    width: 38px !important;
+    height: 38px !important;
+    min-width: 38px !important;
+    min-height: 38px !important;
+    aspect-ratio: 1 / 1 !important;
+    border-radius: 50% !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 16px !important;
+  }
+}
