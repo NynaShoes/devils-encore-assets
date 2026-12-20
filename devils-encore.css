@@ -2848,3 +2848,143 @@ td.row1:hover, td.row2:hover {
   margin-top: 10px !important;
   z-index: 6;
 }
+
+/* =========================================================
+   AJUSTE FINAL A REFERENCIA (#deMockProfile)
+   ========================================================= */
+.de-mock-profile .de-bottom-tabs {
+  display: flex !important;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+/* Ocultar el círculo vacío / duplicado si el HTML inyecta un avatar sin src */
+.de-mock-profile .de-name-avatar:empty,
+.de-mock-profile .de-name-avatar img[src=""],
+.de-mock-profile .de-name-avatar img:not([src]) {
+  display: none !important;
+}
+
+@media (min-width: 960px) {
+  .de-mock-profile .de-perfil-layout {
+    display: grid;
+    grid-template-columns: 275px minmax(360px, 1fr) 245px;
+    gap: 18px;
+    align-items: start;
+    position: relative;
+  }
+
+  /* Columna izquierda con galería 3x2 visible */
+  .de-mock-profile .de-left-col {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 4;
+  }
+
+  .de-mock-profile .de-mini-ig.is-empty {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .de-mock-profile .de-mini-ig img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: 5px;
+    border: 1px solid rgba(201, 164, 97, 0.25);
+  }
+
+  /* Círculo rúnico desplazado hacia la derecha como en el mockup */
+  .de-mock-profile .de-rune-bg {
+    left: 66% !important;
+    top: 50% !important;
+    width: 580px !important;
+    height: 580px !important;
+    margin-left: -290px !important;
+    margin-top: -290px !important;
+    opacity: 0.48;
+  }
+
+  /* Columna central: HP + Grimorio + Stats + Hashtags a la izquierda, render grande */
+  .de-mock-profile .de-center-col {
+    display: grid;
+    grid-template-columns: 185px minmax(220px, 1fr);
+    grid-template-areas:
+      "hp render"
+      "grimoire render"
+      "stats render"
+      "tags render";
+    align-items: center;
+    gap: 10px 14px;
+    min-height: 560px;
+    z-index: 5;
+  }
+
+  .de-mock-profile .de-hp-ring {
+    grid-area: hp;
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    margin: 0 auto !important;
+    width: 104px;
+    height: 104px;
+  }
+
+  .de-mock-profile .de-grimoire-pill {
+    grid-area: grimoire;
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    margin: 0 auto !important;
+    white-space: nowrap;
+  }
+
+  .de-mock-profile .de-stats-strip {
+    grid-area: stats;
+    position: relative !important;
+    left: auto !important;
+    bottom: auto !important;
+    margin: 0 auto !important;
+    width: 100%;
+    max-width: 240px;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .de-mock-profile .de-hashtags {
+    grid-area: tags;
+    position: relative !important;
+    left: auto !important;
+    bottom: auto !important;
+    margin: 0 auto !important;
+    max-width: 220px;
+  }
+
+  .de-mock-profile #deCharacterCutout {
+    grid-area: render;
+    width: 100%;
+    max-width: 340px;
+    height: 500px;
+    margin: 0 auto;
+    align-self: end;
+  }
+
+  /* Columna derecha: Medallas arriba, Inventario/Pactos, Maná abajo */
+  .de-mock-profile .de-right-col {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 560px;
+    z-index: 5;
+  }
+
+  .de-mock-profile .de-right-col .de-mp-ring {
+    margin-top: auto;
+    align-self: center;
+    width: 104px;
+    height: 104px;
+  }
+}
