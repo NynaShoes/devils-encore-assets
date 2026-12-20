@@ -634,6 +634,26 @@ td.row1:hover, td.row2:hover { background-color: var(--bg-card-hover) !important
   .de-mock-profile .de-right-col { min-height: auto; }
   .de-drawer-ig { grid-template-columns: repeat(3, 1fr); }
 }
+
+@media (min-width: 960px) {
+  .de-mock-profile .de-perfil-layout {
+    grid-template-columns: 245px minmax(420px, 1.25fr) 225px;
+    gap: 12px;
+  }
+
+  .de-mock-profile .de-center-col {
+    grid-template-columns: 132px minmax(290px, 1fr);
+    gap: 8px 6px;
+    overflow: visible;
+  }
+
+  .de-mock-profile #deCharacterCutout {
+    max-width: none !important;
+    width: 126% !important;
+    height: 660px !important;
+    margin: -24px -13% -36px !important;
+  }
+}
 @media (max-width: 860px) {
   .bc-bento-grid, .bc-forums-grid, .bc-slide-1, .bc-slide-2 { grid-template-columns: 1fr; }
   .bc-wheel-layout { flex-direction: column; gap: 32px; }
