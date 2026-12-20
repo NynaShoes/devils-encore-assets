@@ -2809,3 +2809,42 @@ td.row1:hover, td.row2:hover {
     height: 310px;
   }
 }
+/* =========================================================
+   AJUSTE AVATAR DE PAREJA / VÍNCULO Y CONTENCIÓN DE STATS
+   ========================================================= */
+.de-mock-profile .de-rel-box {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+
+.de-mock-profile .de-rel-box img,
+.de-mock-profile .de-rel-avatar,
+.de-mock-profile .de-rel-avatar img {
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  max-width: 44px !important;
+  min-height: 44px !important;
+  max-height: 44px !important;
+  aspect-ratio: 1 / 1 !important;
+  border-radius: 50% !important;
+  object-fit: cover !important;
+  flex-shrink: 0 !important;
+}
+
+.de-mock-profile .de-rel-meta {
+  min-width: 0;
+  flex: 1;
+}
+
+.de-mock-profile .de-stats-strip {
+  position: relative !important;
+  left: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  transform: none !important;
+  max-width: 100% !important;
+  margin-top: 10px !important;
+  z-index: 6;
+}
