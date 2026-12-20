@@ -675,3 +675,102 @@ td.row1:hover, td.row2:hover { background-color: var(--bg-card-hover) !important
 @media (max-width: 520px) {
   .bc-subforums-grid, .bc-k-subforums, .bc-market-grid, .bc-b-codes { grid-template-columns: 1fr; }
 }
+
+/* =========================================================
+   NÚCLEO COMPACTO ALREDEDOR DEL CÍRCULO Y RENDER (ESCRITORIO)
+   ========================================================= */
+@media (min-width: 960px) {
+  .de-mock-profile .de-perfil-layout {
+    grid-template-columns: 245px minmax(470px, 1.35fr) 215px;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .de-mock-profile .de-center-col {
+    position: relative;
+    display: block !important;
+    width: 100%;
+    height: 620px;
+    min-height: 620px;
+    overflow: visible;
+  }
+
+  /* Alinea el círculo exactamente con el centro del render */
+  .de-mock-profile .de-rune-bg {
+    left: 52% !important;
+    top: 50% !important;
+    width: 540px !important;
+    height: 540px !important;
+    margin: -270px 0 0 -270px !important;
+    z-index: 1 !important;
+  }
+
+  .de-mock-profile #deCharacterCutout {
+    position: relative !important;
+    left: 2% !important;
+    top: 0 !important;
+    width: 100% !important;
+    max-width: 440px !important;
+    height: 620px !important;
+    margin: 0 auto !important;
+    z-index: 3 !important;
+  }
+
+  /* HP arriba-izquierda del círculo */
+  .de-mock-profile .de-hp-ring {
+    position: absolute !important;
+    left: 4% !important;
+    top: 4% !important;
+    margin: 0 !important;
+    z-index: 6 !important;
+  }
+
+  /* Grimorio arriba-derecha / borde superior */
+  .de-mock-profile .de-grimoire-pill {
+    position: absolute !important;
+    left: 6% !important;
+    top: 25% !important;
+    margin: 0 !important;
+    z-index: 6 !important;
+  }
+
+  /* Stats pegados al borde izquierdo del círculo */
+  .de-mock-profile .de-stats-strip {
+    position: absolute !important;
+    left: 1% !important;
+    top: 44% !important;
+    width: 152px !important;
+    max-width: 152px !important;
+    margin: 0 !important;
+    gap: 5px !important;
+    z-index: 6 !important;
+  }
+
+  /* Hashtags en fila horizontal compacta (no apilados) */
+  .de-mock-profile .de-hashtags {
+    position: absolute !important;
+    left: 50% !important;
+    bottom: 18px !important;
+    transform: translateX(-46%) !important;
+    max-width: none !important;
+    width: max-content !important;
+    flex-wrap: nowrap !important;
+    gap: 6px !important;
+    z-index: 7 !important;
+  }
+
+  /* Saca MANÁ de la esquina inferior derecha y pégalo al borde derecho del círculo */
+  .de-mock-profile .de-right-col {
+    position: relative;
+    min-height: 620px;
+    justify-content: flex-start;
+  }
+
+  .de-mock-profile .de-mp-ring {
+    position: absolute !important;
+    left: -58px !important;
+    bottom: 54px !important;
+    margin: 0 !important;
+    z-index: 7 !important;
+  }
+}
