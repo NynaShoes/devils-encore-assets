@@ -807,15 +807,12 @@ td.row1:hover, td.row2:hover { background-color: var(--bg-card-hover) !important
   }
 }
 
-/* =========================================================
-   RECUADRO DE MEDALLAS + PÍLDORAS FLOTANTES + RENDER GIGANTE
-   ========================================================= */
 @media (min-width: 960px) {
-  /* 1. Devolver el recuadro a MEDALLAS en la columna derecha */
+  /* 1. Recuadro de Medallas de vuelta en su columna derecha */
   .de-mock-profile .de-medals-cluster {
     position: relative !important;
-    left: 0 !important;
-    top: 0 !important;
+    left: auto !important;
+    top: auto !important;
     width: 100% !important;
     padding: 14px 12px !important;
     border-radius: 22px !important;
@@ -825,12 +822,6 @@ td.row1:hover, td.row2:hover { background-color: var(--bg-card-hover) !important
     z-index: 4 !important;
   }
 
-  .de-mock-profile .de-medals-cluster h4 {
-    text-align: center !important;
-    margin-bottom: 8px !important;
-    text-shadow: none !important;
-  }
-
   .de-mock-profile .de-medals-grid {
     display: grid !important;
     grid-template-columns: repeat(3, 38px) !important;
@@ -838,77 +829,65 @@ td.row1:hover, td.row2:hover { background-color: var(--bg-card-hover) !important
     gap: 8px !important;
   }
 
-  .de-mock-profile .de-medals-grid > span {
-    width: 38px !important;
-    height: 38px !important;
-    background: rgba(201, 164, 97, 0.12) !important;
-    box-shadow: none !important;
-  }
-
-  /* 2. Pactos e Inventario como píldoras flotantes tipo Grimorio */
-  .de-mock-profile .de-float-action {
+  /* 2. Inventario y Pactos como píldoras flotantes estilo Grimorio */
+  .de-mock-profile .de-right-col .de-float-action {
     position: absolute !important;
     width: auto !important;
+    white-space: nowrap !important;
     padding: 6px 14px !important;
     border-radius: 999px !important;
-    background: rgba(24, 17, 41, 0.86) !important;
+    background: rgba(24, 17, 41, 0.88) !important;
     border: 1px solid #c9a461 !important;
     color: #f6efe2 !important;
     font-size: 10px !important;
-    letter-spacing: 0.8px !important;
-    white-space: nowrap !important;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.65) !important;
+    letter-spacing: 1px !important;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.65) !important;
     z-index: 8 !important;
   }
 
-  .de-mock-profile .de-float-action[data-view="inventario"] {
+  .de-mock-profile .de-right-col .de-float-action[data-view="inventario"] {
     left: -175px !important;
-    top: 232px !important;
+    top: 235px !important;
   }
 
-  .de-mock-profile .de-float-action[data-view="pactos"] {
-    left: -155px !important;
-    top: 274px !important;
+  .de-mock-profile .de-right-col .de-float-action[data-view="pactos"] {
+    left: -145px !important;
+    top: 278px !important;
   }
 
-  /* 3. Render mucho más grande: casi toca arriba y pasa por detrás de los hashtags */
+  /* 3. Render mucho más grande: casi topa arriba y los pies bajan tras los hashtags */
   .de-mock-profile .de-center-col {
-    height: 690px !important;
-    min-height: 690px !important;
+    height: 700px !important;
+    min-height: 700px !important;
   }
 
   .de-mock-profile #deCharacterCutout {
-    position: absolute !important;
-    left: 53% !important;
-    top: -46px !important;
-    transform: translateX(-50%) !important;
-    width: 560px !important;
-    max-width: none !important;
-    height: 755px !important;
-    margin: 0 !important;
-    z-index: 4 !important;
+    position: relative !important;
+    left: 2% !important;
+    top: -42px !important;
+    width: 122% !important;
+    max-width: 540px !important;
+    height: 740px !important;
+    margin: 0 auto -40px !important;
+    z-index: 3 !important;
   }
 
   .de-mock-profile #deCharacterCutout img,
   .de-mock-profile #deStaffRender {
-    -webkit-mask-image: linear-gradient(to bottom, #000 84%, transparent 100%) !important;
-    mask-image: linear-gradient(to bottom, #000 84%, transparent 100%) !important;
+    -webkit-mask-image: linear-gradient(to bottom, #000 76%, rgba(0, 0, 0, 0.35) 90%, transparent 100%) !important;
+    mask-image: linear-gradient(to bottom, #000 76%, rgba(0, 0, 0, 0.35) 90%, transparent 100%) !important;
   }
 
-  /* Hashtags por delante de los pies del render */
+  /* Hashtags por delante de los pies con degradado suave detrás */
   .de-mock-profile .de-hashtags {
-    bottom: 6px !important;
+    bottom: 24px !important;
     z-index: 9 !important;
   }
 
-  /* Asegurar que HP, Grimorio, Stats y Maná queden por encima del render */
-  .de-mock-profile .de-hp-ring,
-  .de-mock-profile .de-grimoire-pill,
-  .de-mock-profile .de-stats-strip {
-    z-index: 8 !important;
-  }
-
+  /* Mantener MANÁ pegado al borde derecho del círculo */
   .de-mock-profile .de-mp-ring {
-    z-index: 9 !important;
+    left: -127px !important;
+    bottom: 54px !important;
+    z-index: 8 !important;
   }
 }
