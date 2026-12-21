@@ -1,0 +1,694 @@
+/* =========================================================
+   PERFIL MOCKUP GLASS (#deMockProfile) - CONSOLIDADO
+   ========================================================= */
+.de-mock-profile {
+  display: grid;
+  grid-template-columns: 74px 1fr;
+  max-width: 1160px;
+  margin: 20px auto;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(201, 164, 97, 0.35);
+  background: radial-gradient(circle at 60% 45%, #241638 0%, #120b1d 55%, #09060f 100%);
+  color: #e9e2f2;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+}
+
+.de-rail { background: rgba(9, 6, 15, 0.94); border-right: 1px solid rgba(201, 164, 97, 0.22); display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 14px 6px; gap: 12px; }
+.de-rail-crest { color: #e4c17a; font-size: 20px; }
+.de-rail-nav { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+.de-mock-profile .de-rail-btn {
+  width: 100%; padding: 8px 4px !important; background: transparent !important; border: 1px solid transparent !important;
+  border-radius: 8px !important; color: #9e91ad !important; display: flex; flex-direction: column; align-items: center; gap: 3px;
+  font-size: 9px !important; text-transform: none !important; letter-spacing: 0 !important;
+}
+.de-mock-profile .de-rail-btn i { font-size: 17px; }
+.de-mock-profile .de-rail-btn.active, .de-mock-profile .de-rail-btn:hover { color: #f6efe2 !important; border-color: rgba(201, 164, 97, 0.45) !important; background: rgba(130, 88, 178, 0.25) !important; }
+.de-rail-avatar { width: 42px; height: 42px; border-radius: 50%; overflow: hidden; border: 1px solid #c9a461; }
+
+.de-stage { position: relative; padding: 22px; display: block; overflow: hidden; }
+.de-views-stack, .de-view-pane { position: relative; z-index: 2; }
+.de-mock-profile .de-view-pane { display: none !important; }
+.de-mock-profile .de-view-pane.is-active { display: block !important; animation: dePaneIn 0.22s ease; }
+@keyframes dePaneIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Círculo rúnico único y centrado */
+.de-mock-profile .de-rune-bg {
+  position: absolute;
+  left: 58%;
+  top: 49%;
+  width: 560px;
+  height: 560px;
+  margin-left: -280px;
+  margin-top: -280px;
+  border-radius: 50%;
+  background: url("https://2img.net/i.imgur.com/2bCiTmk.png") center / contain no-repeat;
+  opacity: 0.48;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  z-index: 0;
+  animation: deSpinRune 42s linear infinite, deGoldPulse 4s ease-in-out infinite alternate;
+}
+@keyframes deSpinRune { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes deGoldPulse {
+  0% { filter: brightness(1.12) drop-shadow(0 0 8px rgba(228, 193, 122, 0.45)); }
+  100% { filter: brightness(1.38) drop-shadow(0 0 22px rgba(255, 223, 128, 0.7)); }
+}
+
+/* Layout principal del perfil */
+.de-mock-profile .de-perfil-layout {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 270px minmax(360px, 1fr) 245px;
+  gap: 18px;
+  align-items: start;
+}
+.de-left-col, .de-center-col, .de-right-col { position: relative; min-width: 0; display: flex; flex-direction: column; gap: 10px; z-index: 3; }
+
+/* Cabecera y tarjetas izquierdas */
+.de-pill-kicker { font-size: 9px; letter-spacing: 2px; color: #c9a461; border: 1px solid rgba(201, 164, 97, 0.35); padding: 2px 8px; border-radius: 999px; display: inline-block; }
+.de-name-row { display: flex; align-items: center; gap: 10px; }
+.de-name-avatar { width: 40px; height: 40px; border-radius: 50%; overflow: hidden; border: 1px solid #c9a461; flex-shrink: 0; }
+.de-mock-profile .de-name-avatar:empty, .de-mock-profile .de-name-avatar img[src=""], .de-mock-profile .de-name-avatar img:not([src]) { display: none !important; }
+.de-hero-head h1, .de-hero-head h1 a { margin: 6px 0 2px; font-size: 24px; letter-spacing: 1.5px; color: #fff !important; }
+.de-rank-line { margin: 0 0 6px; font-size: 11px; color: #c7bad6; }
+.de-sign-chip { font-size: 10px; color: #e4c17a; }
+
+.de-card { background: rgba(18, 12, 29, 0.78); backdrop-filter: blur(10px); border: 1px solid rgba(201, 164, 97, 0.22); border-radius: 10px; padding: 11px 12px; overflow: hidden; }
+.de-card h3 { margin: 0 0 6px; font-size: 10.5px; letter-spacing: 1.2px; text-transform: uppercase; color: #e4c17a; }
+.de-card p { margin: 0; font-size: 11px; line-height: 1.45; color: #d5cbe0; }
+.de-card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.de-card-head h3 { margin: 0; }
+.de-mock-profile .de-link-btn, .de-mock-profile .de-mini-cta { background: transparent !important; border: none !important; color: #e4c17a !important; padding: 2px 0 !important; font-size: 10px !important; text-transform: none !important; }
+
+.de-mock-profile .de-rel-box { display: flex !important; align-items: center !important; gap: 10px !important; }
+.de-mock-profile .de-rel-box img, .de-mock-profile .de-rel-avatar, .de-mock-profile .de-rel-avatar img {
+  width: 44px !important; height: 44px !important; min-width: 44px !important; max-width: 44px !important;
+  aspect-ratio: 1 / 1 !important; border-radius: 50% !important; object-fit: cover !important; border: 1px solid #c9a461; flex-shrink: 0 !important;
+}
+.de-rel-meta { min-width: 0; flex: 1; }
+.de-rel-meta small { display: block; font-size: 8.5px; color: #c9a461; }
+.de-rel-meta strong { display: block; font-size: 11.5px; color: #fff; }
+.de-rel-meta span { font-size: 10px; color: #b7a8c9; }
+.de-heart { margin-left: auto; color: #ff576b; font-size: 16px; }
+
+.de-mini-ig { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+.de-mini-ig img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 5px; border: 1px solid rgba(201, 164, 97, 0.25); }
+.de-mini-ig .is-empty { display: none; }
+.de-mock-profile .de-mini-ig.is-empty { display: grid !important; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
+
+.de-mock-profile .de-rail-avatar img,
+.de-mock-profile .de-name-avatar img { width: 100% !important; height: 100% !important; object-fit: cover !important; display: block !important; }
+
+/* Columna central: stats a la izquierda + render grande con degradado inferior */
+.de-mock-profile .de-center-col {
+  display: grid;
+  grid-template-columns: 185px minmax(220px, 1fr);
+  grid-template-areas:
+    "hp render"
+    "grimoire render"
+    "stats render"
+    "tags render";
+  align-items: center;
+  gap: 10px 14px;
+  min-height: 580px;
+}
+
+.de-ring-gauge { width: 98px; height: 98px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1; }
+.de-ring-gauge span { font-size: 8.5px; color: #c9a461; }
+.de-ring-gauge strong { font-size: 14px; color: #fff; }
+.de-ring-gauge small { font-size: 8.5px; color: #b7a8c9; }
+
+.de-mock-profile .de-hp-ring {
+  grid-area: hp; margin: 0 auto;
+  background: radial-gradient(circle, rgba(135, 22, 42, 0.78) 58%, rgba(20, 13, 33, 0.92) 63%, transparent 64%) !important;
+  box-shadow: 0 0 28px rgba(240, 74, 102, 0.52), inset 0 0 20px rgba(255, 86, 118, 0.4) !important;
+  border: 2px solid rgba(255, 107, 134, 0.65);
+}
+
+.de-mock-profile .de-grimoire-pill {
+  grid-area: grimoire; margin: 0 auto; padding: 6px 14px; border-radius: 999px;
+  background: rgba(24, 17, 41, 0.78); border: 1px solid #c9a461; font-size: 10px; color: #f6efe2; white-space: nowrap;
+}
+
+.de-mock-profile .de-stats-strip {
+  grid-area: stats; margin: 0 auto; width: 100%; max-width: 240px;
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px;
+}
+.de-stats-strip div { background: rgba(18, 12, 29, 0.82); border: 1px solid rgba(201, 164, 97, 0.25); border-radius: 8px; padding: 6px 4px; text-align: center; }
+.de-stats-strip span { display: block; font-size: 8.5px; color: #b7a8c9; }
+.de-stats-strip strong { font-size: 13px; color: #e4c17a; }
+
+.de-mock-profile .de-hashtags { grid-area: tags; margin: 0 auto; max-width: 220px; display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; }
+.de-hashtags span { font-size: 9.5px; padding: 3px 8px; border-radius: 999px; background: rgba(28, 20, 48, 0.78); border: 1px solid rgba(186, 156, 255, 0.24); color: #e6ddec; }
+
+.de-character-cutout,
+.de-mock-profile #deCharacterCutout {
+  grid-area: render;
+  position: relative;
+  z-index: 6;
+  width: 100%;
+  max-width: 400px;
+  height: 590px;
+  margin: -14px auto -24px;
+  align-self: end;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: visible;
+}
+.de-character-cutout.is-empty { display: none; }
+.de-character-cutout img,
+.de-mock-profile #deCharacterCutout img,
+.de-mock-profile #deStaffRender {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: bottom center !important;
+  display: block !important;
+  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+  filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.75)) !important;
+}
+
+/* Columna derecha: medallas circulares + maná */
+.de-mock-profile .de-right-col { min-height: 580px; gap: 12px; }
+.de-mock-profile .de-medals-cluster {
+  width: 100%; padding: 14px 12px; border-radius: 22px; text-align: center;
+  background: rgba(24, 17, 41, 0.78); border: 1px solid rgba(201, 164, 97, 0.28);
+}
+.de-medals-cluster h4 { margin: 0 0 8px; font-size: 10px; color: #e4c17a; letter-spacing: 1.5px; }
+.de-mock-profile .de-medals-grid { display: grid !important; grid-template-columns: repeat(3, 38px) !important; justify-content: center !important; gap: 8px !important; }
+.de-mock-profile .de-medals-grid > span {
+  width: 38px !important; height: 38px !important; aspect-ratio: 1 / 1 !important; border-radius: 50% !important;
+  padding: 0 !important; display: flex !important; align-items: center !important; justify-content: center !important;
+  background: rgba(201, 164, 97, 0.12); border: 1px solid rgba(201, 164, 97, 0.35); color: #e4c17a; font-size: 16px !important;
+}
+.de-mock-profile .de-float-action { width: 100%; border-radius: 999px !important; font-size: 10px !important; padding: 8px 12px !important; }
+.de-mock-profile .de-mp-ring {
+  margin-top: auto; align-self: center;
+  background: radial-gradient(circle, rgba(96, 42, 188, 0.82) 58%, rgba(20, 13, 33, 0.92) 63%, transparent 64%) !important;
+  box-shadow: 0 0 30px rgba(168, 108, 255, 0.55), inset 0 0 22px rgba(196, 148, 255, 0.45) !important;
+  border: 2px solid rgba(192, 142, 255, 0.7);
+}
+
+/* Drawers y pestañas inferiores */
+.de-drawer { grid-column: 1 / -1; background: rgba(12, 8, 20, 0.96); border: 1px solid #c9a461; border-radius: 12px; padding: 14px; z-index: 5; }
+.de-mock-profile .de-drawer, .de-mock-profile .de-drawer-body { display: none; }
+.de-mock-profile .de-drawer.is-open, .de-mock-profile .de-drawer-body.is-active { display: block; }
+.de-drawer-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; color: #e4c17a; }
+.de-pacts-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.de-pacts-4 > div { padding: 10px; border-radius: 8px; border: 1px solid #493852; text-align: center; font-size: 11px; }
+.de-pacts-4 .on { border-color: #a374f0; background: rgba(130, 88, 178, 0.22); }
+.de-pacts-4 .off { opacity: 0.5; border-style: dashed; }
+.de-drawer-ig { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.de-drawer-ig img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6px; }
+.de-pane-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; padding-bottom: 8px; border-bottom: 1px solid rgba(201, 164, 97, 0.3); }
+.de-pane-head h2 { margin: 0; font-size: 18px; color: #f6efe2; }
+.de-pane-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.de-mock-profile .de-bottom-tabs { display: flex !important; justify-content: center; gap: 10px; margin-top: 16px; }
+.de-mock-profile .de-bottom-tabs button { font-size: 9.5px !important; padding: 5px 10px !important; border-radius: 999px !important; }
+.de-mock-profile .de-bottom-tabs button.active { background: #c9a461 !important; color: #140c1f !important; }
+
+/* =========================================
+   RESPONSIVIDAD
+   ========================================= */
+@media (max-width: 1024px) {
+  #de-tab-1:checked ~ .de-tabs-body .de-panel-1,
+  #de-tab-2:checked ~ .de-tabs-body .de-panel-2,
+  #de-tab-3:checked ~ .de-tabs-body .de-panel-3 { grid-template-columns: 1fr; }
+  .de-side-num { flex-direction: row; border-right: none; border-bottom: 1px solid rgba(201, 164, 97, 0.25); }
+  .de-side-dots { flex-direction: row; margin-left: auto; margin-top: 0; }
+  .de-hero { padding: 20px; }
+  .de-bazar-grid { grid-template-columns: 1fr; }
+  .bc-tab-viewport { padding-left: 0; }
+  .bc-tab-render-left { display: none; }
+}
+@media (max-width: 980px) {
+  .de-mock-profile { grid-template-columns: 1fr; }
+  .de-rail { flex-direction: row; border-right: none; border-bottom: 1px solid rgba(201, 164, 97, 0.22); }
+  .de-rail-nav { flex-direction: row; overflow-x: auto; }
+  .de-mock-profile .de-perfil-layout, .de-pane-grid-2 { grid-template-columns: 1fr; }
+  .de-mock-profile .de-center-col { grid-template-columns: 1fr; grid-template-areas: "hp" "grimoire" "stats" "tags" "render"; min-height: auto; }
+  .de-mock-profile #deCharacterCutout { height: 340px; max-width: 280px; margin: 10px auto 0; }
+  .de-mock-profile .de-right-col { min-height: auto; }
+  .de-drawer-ig { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (min-width: 960px) {
+  .de-mock-profile .de-perfil-layout {
+    grid-template-columns: 245px minmax(420px, 1.25fr) 225px;
+    gap: 12px;
+  }
+
+  .de-mock-profile .de-center-col {
+    grid-template-columns: 132px minmax(290px, 1fr);
+    gap: 8px 6px;
+    overflow: visible;
+  }
+
+  .de-mock-profile #deCharacterCutout {
+    max-width: none !important;
+    width: 126% !important;
+    height: 660px !important;
+    margin: -24px -13% -36px !important;
+  }
+}
+@media (max-width: 860px) {
+  .bc-bento-grid, .bc-forums-grid, .bc-slide-1, .bc-slide-2 { grid-template-columns: 1fr; }
+  .bc-wheel-layout { flex-direction: column; gap: 32px; }
+  .bc-market-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  .bc-post-wrapper { flex-direction: column; }
+  .bc-post-author { width: 100%; border-right: none; border-bottom: 1px solid var(--border-subtle); }
+  .bc-hero-header { height: 200px; }
+  .bc-hero-logo-link { max-width: 92%; }
+}
+@media (max-width: 600px) {
+  body { padding-left: 0; padding-bottom: 56px; }
+  .bc-sidebar { top: auto; bottom: 0; width: 100%; height: 54px; flex-direction: row; padding: 0 14px; border-right: none; border-top: 1px solid var(--border-subtle); }
+  .bc-sb-mid { display: none; }
+  .bc-sb-nav { flex-direction: row; gap: 8px; }
+  .bc-sb-avatar { width: 34px; height: 34px; }
+}
+@media (max-width: 520px) {
+  .bc-subforums-grid, .bc-k-subforums, .bc-market-grid, .bc-b-codes { grid-template-columns: 1fr; }
+}
+
+/* =========================================================
+   NÚCLEO COMPACTO ALREDEDOR DEL CÍRCULO Y RENDER (ESCRITORIO)
+   ========================================================= */
+@media (min-width: 960px) {
+  .de-mock-profile .de-perfil-layout {
+    grid-template-columns: 245px minmax(470px, 1.35fr) 215px;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .de-mock-profile .de-center-col {
+    position: relative;
+    display: block !important;
+    width: 100%;
+    height: 620px;
+    min-height: 620px;
+    overflow: visible;
+  }
+
+  /* Alinea el círculo exactamente con el centro del render */
+  .de-mock-profile .de-rune-bg {
+    left: 52% !important;
+    top: 50% !important;
+    width: 540px !important;
+    height: 540px !important;
+    margin: -270px 0 0 -270px !important;
+    z-index: 1 !important;
+  }
+
+  .de-mock-profile #deCharacterCutout {
+    position: relative !important;
+    left: 2% !important;
+    top: 0 !important;
+    width: 100% !important;
+    max-width: 440px !important;
+    height: 620px !important;
+    margin: 0 auto !important;
+    z-index: 3 !important;
+  }
+
+  /* HP arriba-izquierda del círculo */
+  .de-mock-profile .de-hp-ring {
+    position: absolute !important;
+    left: 4% !important;
+    top: 4% !important;
+    margin: 0 !important;
+    z-index: 6 !important;
+  }
+
+  /* Grimorio arriba-derecha / borde superior */
+  .de-mock-profile .de-grimoire-pill {
+    position: absolute !important;
+    left: 6% !important;
+    top: 25% !important;
+    margin: 0 !important;
+    z-index: 6 !important;
+  }
+
+  /* Stats pegados al borde izquierdo del círculo */
+  .de-mock-profile .de-stats-strip {
+    position: absolute !important;
+    left: 1% !important;
+    top: 44% !important;
+    width: 152px !important;
+    max-width: 152px !important;
+    margin: 0 !important;
+    gap: 5px !important;
+    z-index: 6 !important;
+  }
+
+  /* Hashtags en fila horizontal compacta (no apilados) */
+  .de-mock-profile .de-hashtags {
+    position: absolute !important;
+    left: 50% !important;
+    bottom: 18px !important;
+    transform: translateX(-46%) !important;
+    max-width: none !important;
+    width: max-content !important;
+    flex-wrap: nowrap !important;
+    gap: 6px !important;
+    z-index: 7 !important;
+  }
+
+  /* Saca MANÁ de la esquina inferior derecha y pégalo al borde derecho del círculo */
+  .de-mock-profile .de-right-col {
+    position: relative;
+    min-height: 620px;
+    justify-content: flex-start;
+  }
+
+  .de-mock-profile .de-mp-ring {
+    position: absolute !important;
+    left: -127px !important;
+    bottom: 54px !important;
+    margin: 0 !important;
+    z-index: 7 !important;
+  }
+}
+@media (min-width: 960px) {
+  .de-mock-profile .de-medals-cluster {
+    position: absolute !important;
+    left: -155px !important;
+    top: 52px !important;
+    width: auto !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    z-index: 8 !important;
+  }
+
+  .de-mock-profile .de-medals-cluster h4 {
+    text-align: center;
+    margin-bottom: 6px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+  }
+
+  .de-mock-profile .de-medals-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, 36px) !important;
+    gap: 6px !important;
+  }
+
+  .de-mock-profile .de-medals-grid > span {
+    width: 36px !important;
+    height: 36px !important;
+    background: rgba(14, 9, 22, 0.85) !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.75);
+  }
+}
+
+@media (min-width: 960px) {
+  /* 1. Recuadro de Medallas de vuelta en su columna derecha */
+  .de-mock-profile .de-medals-cluster {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    width: 100% !important;
+    padding: 14px 12px !important;
+    border-radius: 22px !important;
+    background: rgba(24, 17, 41, 0.78) !important;
+    border: 1px solid rgba(201, 164, 97, 0.28) !important;
+    box-shadow: none !important;
+    z-index: 4 !important;
+  }
+
+  .de-mock-profile .de-medals-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, 38px) !important;
+    justify-content: center !important;
+    gap: 8px !important;
+  }
+
+  /* 2. Inventario y Pactos como píldoras flotantes estilo Grimorio */
+  .de-mock-profile .de-right-col .de-float-action {
+    position: absolute !important;
+    width: auto !important;
+    white-space: nowrap !important;
+    padding: 6px 14px !important;
+    border-radius: 999px !important;
+    background: rgba(24, 17, 41, 0.88) !important;
+    border: 1px solid #c9a461 !important;
+    color: #f6efe2 !important;
+    font-size: 10px !important;
+    letter-spacing: 1px !important;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.65) !important;
+    z-index: 8 !important;
+  }
+
+  .de-mock-profile .de-right-col .de-float-action[data-view="inventario"] {
+    left: -175px !important;
+    top: 235px !important;
+  }
+
+  .de-mock-profile .de-right-col .de-float-action[data-view="pactos"] {
+    left: -145px !important;
+    top: 278px !important;
+  }
+
+  /* 3. Render mucho más grande: casi topa arriba y los pies bajan tras los hashtags */
+  .de-mock-profile .de-center-col {
+    height: 700px !important;
+    min-height: 700px !important;
+  }
+
+  .de-mock-profile #deCharacterCutout {
+    position: relative !important;
+    left: 2% !important;
+    top: -42px !important;
+    width: 122% !important;
+    max-width: 540px !important;
+    height: 740px !important;
+    margin: 0 auto -40px !important;
+    z-index: 3 !important;
+  }
+
+  .de-mock-profile #deCharacterCutout img,
+  .de-mock-profile #deStaffRender {
+    -webkit-mask-image: linear-gradient(to bottom, #000 76%, rgba(0, 0, 0, 0.35) 90%, transparent 100%) !important;
+    mask-image: linear-gradient(to bottom, #000 76%, rgba(0, 0, 0, 0.35) 90%, transparent 100%) !important;
+  }
+
+  /* Hashtags por delante de los pies con degradado suave detrás */
+  .de-mock-profile .de-hashtags {
+    bottom: 24px !important;
+    z-index: 9 !important;
+  }
+
+  /* Mantener MANÁ pegado al borde derecho del círculo */
+  .de-mock-profile .de-mp-ring {
+    left: -127px !important;
+    bottom: 54px !important;
+    z-index: 8 !important;
+  }
+}
+
+@media (min-width: 960px) {
+  /* Evita que .de-stage corte elementos en el eje vertical si hace falta */
+  .de-mock-profile .de-stage {
+    overflow: visible;
+  }
+
+  /* Mantiene el render grande con degradado, pero contenido en 640px */
+  .de-mock-profile .de-center-col {
+    height: 640px !important;
+    min-height: 640px !important;
+  }
+
+  .de-mock-profile #deCharacterCutout {
+    position: relative !important;
+    left: 2% !important;
+    top: -18px !important;
+    width: 118% !important;
+    max-width: 500px !important;
+    height: 660px !important;
+    margin: 0 auto -20px !important;
+    z-index: 3 !important;
+  }
+
+  /* Sube los hashtags para que queden pegados al borde inferior del círculo */
+  .de-mock-profile .de-hashtags {
+    position: absolute !important;
+    left: 52% !important;
+    bottom: 62px !important;
+    transform: translateX(-50%) !important;
+    z-index: 9 !important;
+  }
+
+  /* Mantiene MANÁ al ras del anillo dorado sin irse al fondo */
+  .de-mock-profile .de-mp-ring {
+    left: -127px !important;
+    bottom: 92px !important;
+    z-index: 8 !important;
+  }
+}
+
+@media (min-width: 960px) {
+  /* 1. Evita que la barra lateral se estire tanto y compacta sus botones */
+  .de-mock-profile {
+    align-items: start;
+  }
+
+  .de-mock-profile .de-rail {
+    height: 100%;
+    max-height: 670px;
+    justify-content: flex-start;
+    gap: 18px;
+    padding: 18px 6px;
+  }
+
+  .de-mock-profile .de-rail-nav {
+    gap: 4px;
+  }
+
+  .de-mock-profile .de-rail-avatar {
+    margin-top: auto;
+  }
+
+  /* 2. Reduce el alto del escenario y del layout para que no sobre aire arriba/abajo */
+  .de-mock-profile .de-stage {
+    padding: 14px 18px;
+  }
+
+  .de-mock-profile .de-perfil-layout {
+    grid-template-columns: 240px minmax(440px, 1.25fr) 196px;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .de-mock-profile .de-center-col,
+  .de-mock-profile .de-right-col {
+    height: 590px !important;
+    min-height: 590px !important;
+  }
+
+  /* 3. Ajusta el render y los hashtags dentro del nuevo alto */
+  .de-mock-profile #deCharacterCutout {
+    top: -12px !important;
+    width: 114% !important;
+    max-width: 465px !important;
+    height: 605px !important;
+    margin: 0 auto -15px !important;
+  }
+
+  .de-mock-profile .de-hashtags {
+    bottom: 36px !important;
+  }
+
+  /* 4. Acerca el recuadro de Medallas hacia el círculo sin quitarle su tarjeta */
+  .de-mock-profile .de-medals-cluster {
+    position: relative !important;
+    left: -18px !important;
+    top: 0 !important;
+    width: calc(100% + 18px) !important;
+    padding: 12px 10px !important;
+  }
+
+  /* 5. Reajusta MANÁ y píldoras al nuevo alto */
+  .de-mock-profile .de-mp-ring {
+    left: -112px !important;
+    bottom: 66px !important;
+  }
+
+  .de-mock-profile .de-right-col .de-float-action[data-view="inventario"] {
+    left: -162px !important;
+    top: 205px !important;
+  }
+
+  .de-mock-profile .de-right-col .de-float-action[data-view="pactos"] {
+    left: -136px !important;
+    top: 246px !important;
+  }
+}
+
+
+/* =========================================
+   MEDALLAS FLOTANTES SOBRE EL CÍRCULO RÚNICO
+   ========================================= */
+
+@media (min-width: 960px) {
+
+  .de-mock-profile .de-right-col {
+    position: relative !important;
+    overflow: visible !important;
+  }
+
+  .de-mock-profile .de-medals-cluster {
+    position: absolute !important;
+
+    /* Posición respecto al personaje */
+    left: -145px !important;
+    top: 18px !important;
+
+    width: 142px !important;
+    padding: 10px !important;
+
+    background: rgba(14, 9, 22, 0.78) !important;
+    backdrop-filter: blur(8px);
+
+    border: 1px solid rgba(201, 164, 97, 0.55) !important;
+    border-radius: 16px !important;
+
+    box-shadow:
+      0 8px 24px rgba(0, 0, 0, 0.65),
+      0 0 18px rgba(201, 164, 97, 0.12);
+
+    z-index: 12 !important;
+  }
+
+  .de-mock-profile .de-medals-cluster h4 {
+    margin-bottom: 8px !important;
+    text-align: center;
+    font-size: 9px !important;
+    letter-spacing: 1.5px;
+  }
+
+  .de-mock-profile .de-medals-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, 32px) !important;
+    justify-content: center !important;
+    gap: 7px !important;
+  }
+
+  .de-mock-profile .de-medals-grid > span {
+    width: 32px !important;
+    height: 32px !important;
+
+    background: rgba(24, 17, 41, 0.9) !important;
+    border: 1px solid rgba(201, 164, 97, 0.5) !important;
+    border-radius: 50% !important;
+
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
+    transition: all 0.25s ease;
+  }
+
+  .de-mock-profile .de-medals-grid > span:hover {
+    transform: scale(1.12);
+    border-color: #e4c17a !important;
+    box-shadow: 0 0 14px rgba(228, 193, 122, 0.4);
+  }
+}
+
+/* REGRESO A LA DISTRIBUCIÓN NORMAL EN MÓVILES */
+
+@media (max-width: 959px) {
+  .de-mock-profile .de-medals-cluster {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    width: 100% !important;
+  }
+}
