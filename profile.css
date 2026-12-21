@@ -280,415 +280,333 @@
   .bc-subforums-grid, .bc-k-subforums, .bc-market-grid, .bc-b-codes { grid-template-columns: 1fr; }
 }
 
-/* =========================================================
-   NÚCLEO COMPACTO ALREDEDOR DEL CÍRCULO Y RENDER (ESCRITORIO)
-   ========================================================= */
-@media (min-width: 960px) {
-  .de-mock-profile .de-perfil-layout {
-    grid-template-columns: 245px minmax(470px, 1.35fr) 215px;
-    gap: 10px;
-    align-items: center;
+
+/* ==========================================================
+   DEVIL'S ENCORE — PERFIL RPG
+   RECONSTRUCCIÓN EXPERIMENTAL 04
+   Layout unificado para phpBB2
+   ========================================================== */
+
+@media (min-width: 1100px) {
+
+  /* 01. CONTENEDOR */
+
+  .de-mock-profile {
+    width: calc(100% - 30px) !important;
+    max-width: 1275px !important;
+    overflow: hidden !important;
   }
+
+  .de-mock-profile .de-stage {
+    position: relative !important;
+    padding: 22px !important;
+    overflow: hidden !important;
+    isolation: isolate;
+  }
+
+  /* 02. DISTRIBUCIÓN PRINCIPAL */
+
+  .de-mock-profile .de-perfil-layout {
+    position: relative !important;
+    display: grid !important;
+    grid-template-columns: 300px minmax(0, 1fr) !important;
+    gap: 12px !important;
+    min-height: 650px !important;
+  }
+
+  .de-mock-profile .de-left-col {
+    position: relative !important;
+    grid-column: 1 !important;
+    z-index: 5 !important;
+    gap: 13px !important;
+  }
+
+  /* 03. ESCENARIO DEL PERSONAJE */
 
   .de-mock-profile .de-center-col {
-    position: relative;
+    position: relative !important;
+    grid-column: 2 !important;
     display: block !important;
-    width: 100%;
-    height: 620px;
-    min-height: 620px;
-    overflow: visible;
-  }
-
-  /* Alinea el círculo exactamente con el centro del render */
-  .de-mock-profile .de-rune-bg {
-    left: 52% !important;
-    top: 50% !important;
-    width: 540px !important;
-    height: 540px !important;
-    margin: -270px 0 0 -270px !important;
-    z-index: 1 !important;
-  }
-
-  .de-mock-profile #deCharacterCutout {
-    position: relative !important;
-    left: 2% !important;
-    top: 0 !important;
     width: 100% !important;
-    max-width: 440px !important;
-    height: 620px !important;
-    margin: 0 auto !important;
-    z-index: 3 !important;
-  }
-
-  /* HP arriba-izquierda del círculo */
-  .de-mock-profile .de-hp-ring {
-    position: absolute !important;
-    left: 4% !important;
-    top: 4% !important;
+    height: 650px !important;
+    min-height: 650px !important;
     margin: 0 !important;
-    z-index: 6 !important;
-  }
-
-  /* Grimorio arriba-derecha / borde superior */
-  .de-mock-profile .de-grimoire-pill {
-    position: absolute !important;
-    left: 6% !important;
-    top: 25% !important;
-    margin: 0 !important;
-    z-index: 6 !important;
-  }
-
-  /* Stats pegados al borde izquierdo del círculo */
-  .de-mock-profile .de-stats-strip {
-    position: absolute !important;
-    left: 1% !important;
-    top: 44% !important;
-    width: 152px !important;
-    max-width: 152px !important;
-    margin: 0 !important;
-    gap: 5px !important;
-    z-index: 6 !important;
-  }
-
-  /* Hashtags en fila horizontal compacta (no apilados) */
-  .de-mock-profile .de-hashtags {
-    position: absolute !important;
-    left: 50% !important;
-    bottom: 18px !important;
-    transform: translateX(-46%) !important;
-    max-width: none !important;
-    width: max-content !important;
-    flex-wrap: nowrap !important;
-    gap: 6px !important;
-    z-index: 7 !important;
-  }
-
-  /* Saca MANÁ de la esquina inferior derecha y pégalo al borde derecho del círculo */
-  .de-mock-profile .de-right-col {
-    position: relative;
-    min-height: 620px;
-    justify-content: flex-start;
-  }
-
-  .de-mock-profile .de-mp-ring {
-    position: absolute !important;
-    left: -127px !important;
-    bottom: 54px !important;
-    margin: 0 !important;
-    z-index: 7 !important;
-  }
-}
-@media (min-width: 960px) {
-  .de-mock-profile .de-medals-cluster {
-    position: absolute !important;
-    left: -155px !important;
-    top: 52px !important;
-    width: auto !important;
-    padding: 0 !important;
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-    z-index: 8 !important;
-  }
-
-  .de-mock-profile .de-medals-cluster h4 {
-    text-align: center;
-    margin-bottom: 6px;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
-  }
-
-  .de-mock-profile .de-medals-grid {
-    display: grid !important;
-    grid-template-columns: repeat(3, 36px) !important;
-    gap: 6px !important;
-  }
-
-  .de-mock-profile .de-medals-grid > span {
-    width: 36px !important;
-    height: 36px !important;
-    background: rgba(14, 9, 22, 0.85) !important;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.75);
-  }
-}
-
-@media (min-width: 960px) {
-  /* 1. Recuadro de Medallas de vuelta en su columna derecha */
-  .de-mock-profile .de-medals-cluster {
-    position: relative !important;
-    left: auto !important;
-    top: auto !important;
-    width: 100% !important;
-    padding: 14px 12px !important;
-    border-radius: 22px !important;
-    background: rgba(24, 17, 41, 0.78) !important;
-    border: 1px solid rgba(201, 164, 97, 0.28) !important;
-    box-shadow: none !important;
+    transform: none !important;
+    overflow: visible !important;
     z-index: 4 !important;
   }
 
-  .de-mock-profile .de-medals-grid {
-    display: grid !important;
-    grid-template-columns: repeat(3, 38px) !important;
-    justify-content: center !important;
-    gap: 8px !important;
+  /* 04. CÍRCULO RÚNICO */
+
+  .de-mock-profile .de-rune-bg {
+    left: calc(22px + 300px + (100% - 344px) / 2) !important;
+    top: 50% !important;
+    width: 570px !important;
+    height: 570px !important;
+    margin: -285px 0 0 -285px !important;
+    opacity: .52 !important;
+    z-index: 1 !important;
   }
 
-  /* 2. Inventario y Pactos como píldoras flotantes estilo Grimorio */
-  .de-mock-profile .de-right-col .de-float-action {
-    position: absolute !important;
-    width: auto !important;
-    white-space: nowrap !important;
-    padding: 6px 14px !important;
-    border-radius: 999px !important;
-    background: rgba(24, 17, 41, 0.88) !important;
-    border: 1px solid #c9a461 !important;
-    color: #f6efe2 !important;
-    font-size: 10px !important;
-    letter-spacing: 1px !important;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.65) !important;
-    z-index: 8 !important;
-  }
-
-  .de-mock-profile .de-right-col .de-float-action[data-view="inventario"] {
-    left: -175px !important;
-    top: 235px !important;
-  }
-
-  .de-mock-profile .de-right-col .de-float-action[data-view="pactos"] {
-    left: -145px !important;
-    top: 278px !important;
-  }
-
-  /* 3. Render mucho más grande: casi topa arriba y los pies bajan tras los hashtags */
-  .de-mock-profile .de-center-col {
-    height: 700px !important;
-    min-height: 700px !important;
-  }
+  /* 05. RENDER PNG DINÁMICO */
 
   .de-mock-profile #deCharacterCutout {
-    position: relative !important;
-    left: 2% !important;
-    top: -42px !important;
-    width: 122% !important;
-    max-width: 540px !important;
-    height: 740px !important;
-    margin: 0 auto -40px !important;
-    z-index: 3 !important;
-  }
-
-  .de-mock-profile #deCharacterCutout img,
-  .de-mock-profile #deStaffRender {
-    -webkit-mask-image: linear-gradient(to bottom, #000 76%, rgba(0, 0, 0, 0.35) 90%, transparent 100%) !important;
-    mask-image: linear-gradient(to bottom, #000 76%, rgba(0, 0, 0, 0.35) 90%, transparent 100%) !important;
-  }
-
-  /* Hashtags por delante de los pies con degradado suave detrás */
-  .de-mock-profile .de-hashtags {
-    bottom: 24px !important;
-    z-index: 9 !important;
-  }
-
-  /* Mantener MANÁ pegado al borde derecho del círculo */
-  .de-mock-profile .de-mp-ring {
-    left: -127px !important;
-    bottom: 54px !important;
-    z-index: 8 !important;
-  }
-}
-
-@media (min-width: 960px) {
-  /* Evita que .de-stage corte elementos en el eje vertical si hace falta */
-  .de-mock-profile .de-stage {
-    overflow: visible;
-  }
-
-  /* Mantiene el render grande con degradado, pero contenido en 640px */
-  .de-mock-profile .de-center-col {
-    height: 640px !important;
-    min-height: 640px !important;
-  }
-
-  .de-mock-profile #deCharacterCutout {
-    position: relative !important;
-    left: 2% !important;
-    top: -18px !important;
-    width: 118% !important;
-    max-width: 500px !important;
-    height: 660px !important;
-    margin: 0 auto -20px !important;
-    z-index: 3 !important;
-  }
-
-  /* Sube los hashtags para que queden pegados al borde inferior del círculo */
-  .de-mock-profile .de-hashtags {
     position: absolute !important;
-    left: 52% !important;
-    bottom: 62px !important;
+    left: 50% !important;
+    top: -8px !important;
     transform: translateX(-50%) !important;
+    width: 520px !important;
+    max-width: 76% !important;
+    height: 650px !important;
+    margin: 0 !important;
+    display: flex !important;
+    align-items: flex-end !important;
+    justify-content: center !important;
+    overflow: visible !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    z-index: 5 !important;
+  }
+
+  .de-mock-profile #deStaffRender {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center bottom !important;
+    display: block !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+    filter: drop-shadow(0 12px 25px rgba(0,0,0,.65)) !important;
+  }
+
+  /* 06. HP */
+
+  .de-mock-profile .de-hp-ring {
+    position: absolute !important;
+    left: 7% !important;
+    top: 65px !important;
+    width: 112px !important;
+    height: 112px !important;
+    margin: 0 !important;
+    z-index: 8 !important;
+  }
+
+  /* 07. GRIMORIO */
+
+  .de-mock-profile .de-grimoire-pill {
+    position: absolute !important;
+    left: 2% !important;
+    top: 310px !important;
+    margin: 0 !important;
     z-index: 9 !important;
   }
 
-  /* Mantiene MANÁ al ras del anillo dorado sin irse al fondo */
-  .de-mock-profile .de-mp-ring {
-    left: -127px !important;
-    bottom: 92px !important;
+  /* 08. ESTADÍSTICAS SOBRE EL PNG */
+
+  .de-mock-profile .de-stats-strip {
+    position: absolute !important;
+    left: 3% !important;
+    top: 395px !important;
+
+    width: 290px !important;
+    max-width: 290px !important;
+
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 5px !important;
+
+    margin: 0 !important;
     z-index: 8 !important;
   }
-}
 
-@media (min-width: 960px) {
-  /* 1. Evita que la barra lateral se estire tanto y compacta sus botones */
-  .de-mock-profile {
-    align-items: start;
+  .de-mock-profile .de-stats-strip div {
+    padding: 9px 3px !important;
+    background: rgba(18, 12, 29, .88) !important;
+    backdrop-filter: blur(6px);
   }
 
-  .de-mock-profile .de-rail {
-    height: 100%;
-    max-height: 670px;
-    justify-content: flex-start;
-    gap: 18px;
-    padding: 18px 6px;
-  }
-
-  .de-mock-profile .de-rail-nav {
-    gap: 4px;
-  }
-
-  .de-mock-profile .de-rail-avatar {
-    margin-top: auto;
-  }
-
-  /* 2. Reduce el alto del escenario y del layout para que no sobre aire arriba/abajo */
-  .de-mock-profile .de-stage {
-    padding: 14px 18px;
-  }
-
-  .de-mock-profile .de-perfil-layout {
-    grid-template-columns: 240px minmax(440px, 1.25fr) 196px;
-    gap: 8px;
-    align-items: center;
-  }
-
-  .de-mock-profile .de-center-col,
-  .de-mock-profile .de-right-col {
-    height: 590px !important;
-    min-height: 590px !important;
-  }
-
-  /* 3. Ajusta el render y los hashtags dentro del nuevo alto */
-  .de-mock-profile #deCharacterCutout {
-    top: -12px !important;
-    width: 114% !important;
-    max-width: 465px !important;
-    height: 605px !important;
-    margin: 0 auto -15px !important;
-  }
+  /* 09. HASHTAGS DEBAJO DE ESTADÍSTICAS */
 
   .de-mock-profile .de-hashtags {
-    bottom: 36px !important;
+    position: absolute !important;
+    left: 3% !important;
+    top: 470px !important;
+    bottom: auto !important;
+    transform: none !important;
+
+    width: 290px !important;
+    max-width: 290px !important;
+
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 5px !important;
+
+    margin: 0 !important;
+    z-index: 9 !important;
   }
 
-  /* 4. Acerca el recuadro de Medallas hacia el círculo sin quitarle su tarjeta */
-  .de-mock-profile .de-medals-cluster {
-    position: relative !important;
-    left: -18px !important;
-    top: 0 !important;
-    width: calc(100% + 18px) !important;
-    padding: 12px 10px !important;
-  }
-
-  /* 5. Reajusta MANÁ y píldoras al nuevo alto */
-  .de-mock-profile .de-mp-ring {
-    left: -112px !important;
-    bottom: 66px !important;
-  }
-
-  .de-mock-profile .de-right-col .de-float-action[data-view="inventario"] {
-    left: -162px !important;
-    top: 205px !important;
-  }
-
-  .de-mock-profile .de-right-col .de-float-action[data-view="pactos"] {
-    left: -136px !important;
-    top: 246px !important;
-  }
-}
-
-
-/* =========================================
-   MEDALLAS FLOTANTES SOBRE EL CÍRCULO RÚNICO
-   ========================================= */
-
-@media (min-width: 960px) {
+  /* 10. CAPA FLOTANTE DERECHA */
 
   .de-mock-profile .de-right-col {
-    position: relative !important;
-    overflow: visible !important;
-  }
-
-  .de-mock-profile .de-medals-cluster {
     position: absolute !important;
 
-    /* Posición respecto al personaje */
-    left: -145px !important;
-    top: 18px !important;
+    left: 312px !important;
+    right: 0 !important;
+    top: 0 !important;
 
-    width: 142px !important;
-    padding: 10px !important;
+    width: auto !important;
+    height: 650px !important;
+    min-height: 0 !important;
 
-    background: rgba(14, 9, 22, 0.78) !important;
-    backdrop-filter: blur(8px);
+    display: block !important;
+    overflow: visible !important;
 
-    border: 1px solid rgba(201, 164, 97, 0.55) !important;
-    border-radius: 16px !important;
-
-    box-shadow:
-      0 8px 24px rgba(0, 0, 0, 0.65),
-      0 0 18px rgba(201, 164, 97, 0.12);
-
+    pointer-events: none !important;
     z-index: 12 !important;
   }
 
-  .de-mock-profile .de-medals-cluster h4 {
-    margin-bottom: 8px !important;
-    text-align: center;
-    font-size: 9px !important;
-    letter-spacing: 1.5px;
+  .de-mock-profile .de-right-col > * {
+    pointer-events: auto !important;
+  }
+
+  /* 11. MEDALLAS */
+
+  .de-mock-profile .de-medals-cluster {
+    position: absolute !important;
+    top: 45px !important;
+    right: 45px !important;
+    left: auto !important;
+
+    width: 180px !important;
+    padding: 11px !important;
+
+    background: rgba(20, 13, 32, .88) !important;
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(201,164,97,.45) !important;
+    border-radius: 20px !important;
+
+    z-index: 15 !important;
   }
 
   .de-mock-profile .de-medals-grid {
     display: grid !important;
-    grid-template-columns: repeat(3, 32px) !important;
+    grid-template-columns: repeat(3, 34px) !important;
     justify-content: center !important;
     gap: 7px !important;
   }
 
   .de-mock-profile .de-medals-grid > span {
-    width: 32px !important;
-    height: 32px !important;
-
-    background: rgba(24, 17, 41, 0.9) !important;
-    border: 1px solid rgba(201, 164, 97, 0.5) !important;
+    width: 34px !important;
+    height: 34px !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
     border-radius: 50% !important;
-
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
-    transition: all 0.25s ease;
+    background: rgba(201,164,97,.12) !important;
+    border: 1px solid rgba(201,164,97,.5) !important;
   }
 
-  .de-mock-profile .de-medals-grid > span:hover {
-    transform: scale(1.12);
-    border-color: #e4c17a !important;
-    box-shadow: 0 0 14px rgba(228, 193, 122, 0.4);
+  /* 12. INVENTARIO Y PACTOS */
+
+  .de-mock-profile .de-right-col .de-float-action {
+    position: absolute !important;
+    width: max-content !important;
+    max-width: 230px !important;
+    white-space: nowrap !important;
+
+    padding: 7px 13px !important;
+    border-radius: 999px !important;
+
+    background: rgba(24,17,41,.94) !important;
+    border: 1px solid rgba(201,164,97,.7) !important;
+
+    z-index: 15 !important;
   }
+
+  .de-mock-profile .de-right-col
+  .de-float-action[data-view="inventario"] {
+    top: 265px !important;
+    right: -5px !important;
+  }
+
+  .de-mock-profile .de-right-col
+  .de-float-action[data-view="pactos"] {
+    top: 315px !important;
+    right: -35px !important;
+  }
+
+  /* 13. MANÁ */
+
+  .de-mock-profile .de-mp-ring {
+    position: absolute !important;
+    right: 45px !important;
+    bottom: 65px !important;
+
+    width: 112px !important;
+    height: 112px !important;
+
+    margin: 0 !important;
+    z-index: 15 !important;
+  }
+
 }
 
-/* REGRESO A LA DISTRIBUCIÓN NORMAL EN MÓVILES */
+/* ==========================================================
+   RESPONSIVE
+   ========================================================== */
 
-@media (max-width: 959px) {
-  .de-mock-profile .de-medals-cluster {
-    position: relative !important;
-    left: auto !important;
-    top: auto !important;
+@media (max-width: 1099px) {
+
+  .de-mock-profile .de-perfil-layout {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  .de-mock-profile .de-left-col,
+  .de-mock-profile .de-center-col {
     width: 100% !important;
+  }
+
+  .de-mock-profile .de-center-col {
+    height: 550px !important;
+    min-height: 550px !important;
+  }
+
+  .de-mock-profile #deCharacterCutout {
+    position: absolute !important;
+    left: 50% !important;
+    top: 0 !important;
+    transform: translateX(-50%) !important;
+    height: 530px !important;
+    width: min(100%, 400px) !important;
+  }
+
+  .de-mock-profile .de-right-col {
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 12px !important;
+  }
+
+  .de-mock-profile .de-medals-cluster,
+  .de-mock-profile .de-right-col .de-float-action,
+  .de-mock-profile .de-mp-ring {
+    position: relative !important;
+    inset: auto !important;
+    transform: none !important;
+  }
+
+  .de-mock-profile .de-hashtags {
+    flex-wrap: wrap !important;
   }
 }
