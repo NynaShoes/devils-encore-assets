@@ -1009,3 +1009,82 @@ td.row1:hover, td.row2:hover { background-color: var(--bg-card-hover) !important
     top: 246px !important;
   }
 }
+
+
+/* =========================================
+   MEDALLAS FLOTANTES SOBRE EL CÍRCULO RÚNICO
+   ========================================= */
+
+@media (min-width: 960px) {
+
+  .de-mock-profile .de-right-col {
+    position: relative !important;
+    overflow: visible !important;
+  }
+
+  .de-mock-profile .de-medals-cluster {
+    position: absolute !important;
+
+    /* Posición respecto al personaje */
+    left: -145px !important;
+    top: 18px !important;
+
+    width: 142px !important;
+    padding: 10px !important;
+
+    background: rgba(14, 9, 22, 0.78) !important;
+    backdrop-filter: blur(8px);
+
+    border: 1px solid rgba(201, 164, 97, 0.55) !important;
+    border-radius: 16px !important;
+
+    box-shadow:
+      0 8px 24px rgba(0, 0, 0, 0.65),
+      0 0 18px rgba(201, 164, 97, 0.12);
+
+    z-index: 12 !important;
+  }
+
+  .de-mock-profile .de-medals-cluster h4 {
+    margin-bottom: 8px !important;
+    text-align: center;
+    font-size: 9px !important;
+    letter-spacing: 1.5px;
+  }
+
+  .de-mock-profile .de-medals-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, 32px) !important;
+    justify-content: center !important;
+    gap: 7px !important;
+  }
+
+  .de-mock-profile .de-medals-grid > span {
+    width: 32px !important;
+    height: 32px !important;
+
+    background: rgba(24, 17, 41, 0.9) !important;
+    border: 1px solid rgba(201, 164, 97, 0.5) !important;
+    border-radius: 50% !important;
+
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
+    transition: all 0.25s ease;
+  }
+
+  .de-mock-profile .de-medals-grid > span:hover {
+    transform: scale(1.12);
+    border-color: #e4c17a !important;
+    box-shadow: 0 0 14px rgba(228, 193, 122, 0.4);
+  }
+}
+
+/* REGRESO A LA DISTRIBUCIÓN NORMAL EN MÓVILES */
+
+@media (max-width: 959px) {
+  .de-mock-profile .de-medals-cluster {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    width: 100% !important;
+  }
+}
